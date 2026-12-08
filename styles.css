@@ -45,9 +45,6 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; }
 .site-nav a { position: relative; display: flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--dark-muted); }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--light); }
 .site-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -.2rem; height: 2px; background: var(--accent); }
-.site-nav .join-link { min-height: 2.55rem; padding: .3rem .85rem; border: 1px solid #8a7667; color: var(--light); }
-.site-nav .join-link:hover, .site-nav .join-link[aria-current] { background: var(--accent); color: var(--ink-dark); border-color: var(--accent); }
-.site-nav .join-link[aria-current]::after { content: none; }
 
 .overview-dark { color: var(--light); background: var(--ink); }
 .hero { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: clamp(1.6rem, 4vw, 3.85rem); padding: clamp(3rem, 6.15vw, 6rem) 0 clamp(3rem, 5.1vw, 5rem); }
@@ -141,10 +138,11 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; }
 .curiosity-note a { font-weight: 700; }
 .functional-method { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 1.25rem clamp(1.5rem, 4.7vw, 4.25rem); }
 .comparison { border: 1px solid var(--line); background: var(--paper-bright); }
-.comparison div { display: grid; grid-template-columns: .98fr 1.13fr 1fr; align-items: center; gap: .5rem; padding: 1rem; }
+.comparison div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: .55rem clamp(.75rem, 1.5vw, 1.25rem); padding: 1rem; }
 .comparison div + div { border-top: 1px solid var(--line); }
 .comparison span { color: var(--muted); font-size: .88rem; }
 .comparison span:first-child { color: var(--rust); font-weight: 700; }
+.comparison span:last-child { border-inline-start: 1px solid var(--line); padding-inline-start: .75rem; }
 .comparison strong { font-size: .94rem; }
 .evidence { margin-top: clamp(2.1rem, 5vw, 4.2rem); }
 .evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.15rem 0; }
@@ -180,10 +178,11 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; }
 }
 
 @media (max-width: 54rem) {
-  .header-inner { position: relative; align-items: flex-start; flex-direction: column; gap: .1rem; padding-top: .65rem; }
-  .site-nav { width: 100%; flex-wrap: wrap; gap: .05rem 1.05rem; padding-bottom: .55rem; }
-  .site-nav a[aria-current]::after { bottom: .2rem; }
-  .site-nav .join-link { position: absolute; top: .95rem; right: 0; min-height: 2.1rem; padding-inline: .6rem; }
+  .header-inner { flex-direction: column; gap: .35rem; padding-block: .45rem .6rem; }
+  .site-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding-top: .45rem; border-top: 1px solid var(--dark-line); }
+  .site-nav a { height: 100%; justify-content: center; padding: .3rem .2rem; text-align: center; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+  .site-nav a[aria-current] { background: #26332b; }
+  .site-nav a[aria-current]::after { inset: auto 20% 0; }
 }
 
 @media (max-width: 49rem) {
@@ -211,11 +210,10 @@ h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; }
   .convergence::before { content: none; }
   .convergence span { top: 0; bottom: 0; left: 50%; right: auto; width: 1px; height: auto; }
   .convergence span::after { top: auto; bottom: 0; right: -3px; border: 4px solid transparent; border-bottom: 0; border-top-color: #879386; }
-  .comparison div { padding: .8rem .65rem; gap: .38rem; }
   .timeline li { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 32rem) {
-  .site-nav { display: grid; grid-template-columns: max-content max-content; column-gap: 1.4rem; }
-  .site-nav a { min-height: 2.3rem; width: fit-content; }
+@media (max-width: 34rem) {
+  .comparison div { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .85rem; }
+  .comparison span:first-child { grid-column: 1 / -1; }
 }
