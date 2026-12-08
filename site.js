@@ -43,30 +43,3 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
 
 window.addEventListener("hashchange", () => showDestination({ navigate: true }));
 showDestination();
-
-const contactForm = document.getElementById("contact-form");
-const contactStatus = document.getElementById("contact-status");
-const contactFields = Array.from(contactForm.querySelectorAll("input, textarea"));
-
-contactForm.addEventListener("input", (event) => {
-  event.target.setCustomValidity("");
-  contactStatus.textContent = "";
-});
-
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  for (const field of contactFields) {
-    if (field.type === "file" && !/\.(pdf|docx?)$/i.test(field.files[0]?.name ?? "")) {
-      field.setCustomValidity("Choose a PDF, DOC or DOCX file for your CV.");
-    } else if (!field.value.trim()) {
-      field.setCustomValidity("Please complete this field.");
-    }
-  }
-
-  if (contactForm.reportValidity()) {
-    contactStatus.textContent = "Form checked. Message delivery is currently disabled.";
-  }
-});
-
-contactForm.querySelector("fieldset").disabled = false;
